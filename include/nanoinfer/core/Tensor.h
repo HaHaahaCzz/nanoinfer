@@ -6,7 +6,7 @@
 #include <vector>
 #include <type_traits>
 
-#include "gpu_buffer.h"
+#include "nanoinfer/core/gpu_buffer.h"
 
 namespace nanoinfer {
 

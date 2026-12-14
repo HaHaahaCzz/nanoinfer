@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Tensor.h"
+#include "nanoinfer/core/Tensor.h"
 
 namespace nanoinfer {
 

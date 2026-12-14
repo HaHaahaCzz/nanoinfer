@@ -1,5 +1,5 @@
 ﻿
-#include "Tensor.h"
+#include "nanoinfer/core/Tensor.h"
 
 #include <cstring>
 #include <limits>

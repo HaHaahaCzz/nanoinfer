@@ -1,6 +1,6 @@
 ﻿
 #include <cuda_runtime.h>
-#include "Tensor.h"
+#include "nanoinfer/ops/gemm.cuh"
 #define THREAD_SIZE 32
 namespace nanoinfer {
 

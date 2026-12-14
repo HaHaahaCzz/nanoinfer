@@ -1,5 +1,5 @@
 ﻿#include <cuda_runtime.h>
-#include "Tensor.h"
+#include "nanoinfer/ops/gemm.cuh"
 #define BLOCK_SIZE 64
 #define THREAD_SIZE 32
 #define TILE_SIZE 2

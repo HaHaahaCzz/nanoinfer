@@ -1,5 +1,5 @@
-﻿#include "Tensor.h"
-#include "gemm.h"
+﻿#include "nanoinfer/core/Tensor.h"
+#include "nanoinfer/ops/gemm.h"
 
 namespace nanoinfer {
 	void gemm_cpu(

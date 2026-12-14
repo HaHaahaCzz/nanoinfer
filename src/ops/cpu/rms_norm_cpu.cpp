@@ -1,4 +1,4 @@
-﻿#include "rms_norm.h"
+﻿#include "nanoinfer/ops/rms_norm.h"
 
 #include <cmath>
 #include <stdexcept>

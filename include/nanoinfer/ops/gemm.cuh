@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include "nanoinfer/core/Tensor.h"
+
 namespace nanoinfer {
 	void launch_naive_gemm(
 		const Tensor& A,

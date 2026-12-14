@@ -1,5 +1,5 @@
 ﻿#include <cuda_runtime.h>
-#include "Tensor.h"
+#include "nanoinfer/ops/gemm.cuh"
 namespace nanoinfer {
 	__global__ void naive_gemm(
 		const float* A,

@@ -6,8 +6,8 @@
 #include <stdexcept>
 #include <cmath>
 
-#include "rope.h"
-#include "cuda_check.h"
+#include "nanoinfer/ops/rope.h"
+#include "nanoinfer/core/cuda_check.h"
 
 namespace nanoinfer {
 

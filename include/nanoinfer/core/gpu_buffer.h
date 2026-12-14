@@ -6,7 +6,7 @@
 #include <stdexcept>
 #include <utility>
 
-#include "cuda_check.h"
+#include "nanoinfer/core/cuda_check.h"
 
 namespace nanoinfer {
 

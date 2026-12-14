@@ -1,5 +1,5 @@
-﻿#include "cublas_context.h"
-#include "cublas_check.h"
+﻿#include "nanoinfer/core/cublas_context.h"
+#include "nanoinfer/core/cublas_check.h"
 
 namespace nanoinfer {
 

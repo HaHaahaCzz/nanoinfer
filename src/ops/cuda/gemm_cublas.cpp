@@ -1,5 +1,5 @@
-﻿#include "gemm.h"
-#include "cublas_check.h"
+﻿#include "nanoinfer/ops/gemm.h"
+#include "nanoinfer/core/cublas_check.h"
 
 #include <stdexcept>
 #include <limits>
