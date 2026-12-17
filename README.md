@@ -1,4 +1,4 @@
-# nano-vllm.cpp
+# nanoinfer
 
 用 C++20 和 CUDA 实现一个可以逐层检查的大语言模型推理引擎。当前版本 **V0.9** 已跑通 Qwen3-0.6B 的单请求文本生成，从读取 Safetensors、分词到 GPU 前向和采样，全程无需 Python。
 
