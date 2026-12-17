@@ -9,6 +9,7 @@
 
 #include "nanoinfer/ops/embedding.h"
 #include "nanoinfer/core/cuda_check.h"
+#include "nanoinfer/core/gpu_buffer.h"
 
 namespace nanoinfer {
 
@@ -23,7 +24,9 @@ namespace nanoinfer {
         T* output,
 
         size_t total_elements,
-        int hidden_size
+        int hidden_size,
+        int64_t vocab_size,
+        int* invalid_id
     ) {
 
         size_t idx =
@@ -49,6 +52,10 @@ namespace nanoinfer {
             // 获取 Token ID
             int32_t token_id =
                 token_ids[token_index];
+            if (token_id < 0 || token_id >= vocab_size) {
+                if (hidden_index == 0) atomicExch(invalid_id, 1);
+                continue;
+            }
 
             // 查找 Embedding Matrix 对应位置
             size_t weight_index =
@@ -178,6 +185,8 @@ namespace nanoinfer {
         );
 
         // 6. 根据数据类型启动不同 Kernel
+        GPUBuffer<int> invalid_id(1);
+        CUDA_CHECK(cudaMemset(invalid_id.data(), 0, sizeof(int)));
         if (weights.dtype() == DType::FP32) {
 
             embedding_kernel<float>
@@ -186,7 +195,7 @@ namespace nanoinfer {
                     weights.data_as<float>(),
                     output.data_as<float>(),
                     total_elements,
-                    static_cast<int>(hidden_size)
+                    static_cast<int>(hidden_size), vocab_size, invalid_id.data()
                     );
         }
         else {
@@ -197,11 +206,17 @@ namespace nanoinfer {
                     weights.data_as<__half>(),
                     output.data_as<__half>(),
                     total_elements,
-                    static_cast<int>(hidden_size)
+                    static_cast<int>(hidden_size), vocab_size, invalid_id.data()
                     );
         }
 
         CUDA_CHECK(cudaGetLastError());
+        // Match the CPU error contract without copying the full token list.
+        int invalid = 0;
+        invalid_id.copy_to_host(&invalid);
+        if (invalid) {
+            throw std::out_of_range("Token ID out of vocabulary range");
+        }
     }
 
 }

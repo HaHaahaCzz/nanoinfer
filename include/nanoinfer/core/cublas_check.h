@@ -26,3 +26,4 @@ namespace nanoinfer {
 
 #define CUBLAS_CHECK(call) \
     nanoinfer::cublas_check((call), __FILE__, __LINE__)
+

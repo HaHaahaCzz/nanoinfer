@@ -1,0 +1,65 @@
+# Visual Studio and local builds
+/.vs/
+/build/
+/build-*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/CMakeUserPresets.json
+/Testing/
+*.o
+*.so
+*.so.*
+*.a
+/out/
+/x64/
+/Win32/
+/Debug/
+/Release/
+*.user
+*.suo
+*.VC.db
+*.opendb
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.log
+# Local CUDA sample project, unrelated to the inference engine
+/matrixMul.vcxproj
+
+# Model assets and generated logits. Keep these directories root-relative:
+# include/nanoinfer/models and src/models contain source code.
+/models/
+/weights/
+/checkpoints/
+/.cache/
+/Qwen3-*/
+*.safetensors
+*.safetensors.index.json
+*.gguf
+*.onnx
+*.bin
+*.pt
+*.pth
+tokenizer.json
+tokenizer_config.json
+generation_config.json
+vocab.json
+merges.txt
+/config.json
+
+# Python verification environments and machine-specific settings
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

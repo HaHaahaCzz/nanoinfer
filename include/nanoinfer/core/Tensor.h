@@ -82,10 +82,10 @@ namespace nanoinfer {
 
         bool is_contiguous() const;
 
+        // Change the contiguous layout in place without reallocating storage.
+        void reshape(std::vector<int64_t> shape);
+
     private:
-
-        void compute_layout();
-
         std::vector<int64_t> shape_;
         std::vector<int64_t> strides_;
 

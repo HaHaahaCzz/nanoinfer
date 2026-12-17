@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="benchmarks">
+      <UniqueIdentifier>{EC4AC64C-5A32-5235-8C6C-BB27E526456C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include">
+      <UniqueIdentifier>{A1E563F8-4557-5A7E-84B3-64DB94758C75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\nanoinfer">
+      <UniqueIdentifier>{F3640168-6B71-55D7-9BBF-6EB2500BB91E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\nanoinfer\core">
+      <UniqueIdentifier>{EF9EE002-1B8F-5CB9-978C-58E9583D18D5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\nanoinfer\ops">
+      <UniqueIdentifier>{90F7D588-B79E-5F4B-AA0F-9C15A27DC851}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{352FCE23-3124-5BA4-8859-E58FBF2C6E5C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\cli">
+      <UniqueIdentifier>{D622F2FC-92C2-4DE8-A472-54DBBAF85EE5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{762765D2-316D-5B67-90C8-345C4CAE29F2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ops">
+      <UniqueIdentifier>{CE2FBE48-B335-5597-AB82-F6E78091BE0B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ops\cpu">
+      <UniqueIdentifier>{9EDE6C4B-0F3B-54C1-ACB7-88CBDF0D4561}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ops\cuda">
+      <UniqueIdentifier>{9095238B-9C6E-5ED0-9765-28E7B3FE7DC8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\models">
+      <UniqueIdentifier>{2C108602-DB4C-4381-9622-19B454E860E1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\nanoinfer\models">
+      <UniqueIdentifier>{81EFC977-64D3-4275-B3CD-F4958B837894}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\nanoinfer\models\qwen3">
+      <UniqueIdentifier>{92F4D727-BBD5-4395-BAF6-B68020C2B6F2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\models\qwen3">
+      <UniqueIdentifier>{1AF13F02-E895-4FBB-B681-0311E0D0B502}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\loader">
+      <UniqueIdentifier>{67743184-C760-4342-B7B6-1F4BB7B85B50}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\nanoinfer\loader">
+      <UniqueIdentifier>{6FEA41BC-8BF1-4134-AB9F-05A0FB4ABF9A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\nanoinfer\generation">
+      <UniqueIdentifier>{61E4325F-407E-40ED-B230-1F23854C5026}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\generation">
+      <UniqueIdentifier>{463DF0AF-9A6A-48A9-9ACC-C6F72D057B39}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="tests">
+      <UniqueIdentifier>{43AE2E32-5245-584C-9B42-9CCD0F1CDC89}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <CudaCompile Include="src\ops\cuda\embedding.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\gemm_naive.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\gemm_shared.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\gemm_shared_tiled.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\linear.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\rms_norm.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\rope.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\softmax.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\swiglu.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\add.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\attention.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+    <CudaCompile Include="src\ops\cuda\mha.cu">
+      <Filter>src\ops\cuda</Filter>
+    </CudaCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\models\qwen3\generate.cpp">
+      <Filter>src\models\qwen3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\generation\sampler.cpp">
+      <Filter>src\generation</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\test_sampler.cpp">
+      <Filter>tests</Filter>
+    </ClCompile>
+    <ClCompile Include="src\cli\tokenizer_cli.cpp">
+      <Filter>src\cli</Filter>
+    </ClCompile>
+    <ClCompile Include="src\cli\qwen3_cli.cpp">
+      <Filter>src\cli</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\qwen3\tokenizer.cpp">
+      <Filter>src\models\qwen3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\qwen3\weight_loader.cpp">
+      <Filter>src\models\qwen3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\loader\safetensors.cpp">
+      <Filter>src\loader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\cublas_context.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Tensor.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\embedding_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\gemm_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\linear_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\rms_norm_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\rope_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cuda\gemm_cublas.cpp">
+      <Filter>src\ops\cuda</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\softmax_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\qwen3\attention.cpp">
+      <Filter>src\models\qwen3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\qwen3\mlp.cpp">
+      <Filter>src\models\qwen3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\qwen3\decoder_layer.cpp">
+      <Filter>src\models\qwen3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\qwen3\model.cpp">
+      <Filter>src\models\qwen3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\models\qwen3\causal_lm.cpp">
+      <Filter>src\models\qwen3</Filter>
+    </ClCompile>
+    <ClCompile Include="src\entry.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\swiglu_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\add_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\attention_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ops\cpu\mha_cpu.cpp">
+      <Filter>src\ops\cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="tests\test_qwen3_model.cpp">
+      <Filter>tests</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\cli\cli.h">
+      <Filter>src\cli</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\models\qwen3\generate.h">
+      <Filter>include\nanoinfer\models\qwen3</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\generation\sampler.h">
+      <Filter>include\nanoinfer\generation</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\models\qwen3\tokenizer.h">
+      <Filter>include\nanoinfer\models\qwen3</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\models\qwen3\weight_loader.h">
+      <Filter>include\nanoinfer\models\qwen3</Filter>
+    </ClInclude>
+    <ClInclude Include="src\loader\checked_json.h">
+      <Filter>src\loader</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\loader\weight_store.h">
+      <Filter>include\nanoinfer\loader</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\loader\safetensors.h">
+      <Filter>include\nanoinfer\loader</Filter>
+    </ClInclude>
+    <ClInclude Include="benchmarks\gemm_benchmark.h">
+      <Filter>benchmarks</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\core\cublas_check.h">
+      <Filter>include\nanoinfer\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\core\cublas_context.h">
+      <Filter>include\nanoinfer\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\core\cuda_check.h">
+      <Filter>include\nanoinfer\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\core\gpu_buffer.h">
+      <Filter>include\nanoinfer\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\core\Tensor.h">
+      <Filter>include\nanoinfer\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\embedding.h">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\gemm.cuh">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\gemm.h">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\linear.h">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\rms_norm.h">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\rope.h">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\vector_add.cuh">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\softmax.h">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\swiglu.h">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\add.h">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\models\qwen3\attention.h">
+      <Filter>include\nanoinfer\models\qwen3</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\models\qwen3\mlp.h">
+      <Filter>include\nanoinfer\models\qwen3</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\models\qwen3\decoder_layer.h">
+      <Filter>include\nanoinfer\models\qwen3</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\models\qwen3\config.h">
+      <Filter>include\nanoinfer\models\qwen3</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\models\qwen3\model.h">
+      <Filter>include\nanoinfer\models\qwen3</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\models\qwen3\causal_lm.h">
+      <Filter>include\nanoinfer\models\qwen3</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\attention.h">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nanoinfer\ops\mha.h">
+      <Filter>include\nanoinfer\ops</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

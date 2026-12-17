@@ -23,31 +23,12 @@ namespace nanoinfer {
         }
     }
 
-    Tensor::Tensor(
-        std::vector<int64_t> shape,
-        DType dtype,
-        DeviceType device
-    )
-        :shape_(std::move(shape)),
-        dtype_(dtype),
-        device_(device) {
-
-        compute_layout();
-
-        if (device == DeviceType::CPU) {
-            host_storage_.resize(nbytes_);
-        }
-        else {
-            device_storage_ = GPUBuffer<std::byte>(nbytes_);
-        }
-    }
-
-
-    void Tensor::compute_layout() {
-
-        numel_ = 1;
-
-        for (int64_t dim : shape_) {
+    static size_t contiguous_layout(
+        const std::vector<int64_t>& shape,
+        std::vector<int64_t>& strides
+    ) {
+        size_t numel = 1;
+        for (int64_t dim : shape) {
 
             if (dim < 0) {
                 throw std::invalid_argument(
@@ -56,11 +37,11 @@ namespace nanoinfer {
             }
 
             if (dim == 0) {
-                numel_ = 0;
-                break;
+                numel = 0;
+                continue;
             }
 
-            if (numel_ >
+            if (numel >
                 std::numeric_limits<size_t>::max()
                 / static_cast<size_t>(dim)) {
 
@@ -69,15 +50,15 @@ namespace nanoinfer {
                 );
             }
 
-            numel_ *= static_cast<size_t>(dim);
+            numel *= static_cast<size_t>(dim);
         }
 
         // 计算连续内存的 Row-major Stride
-        strides_.resize(shape_.size());
+        strides.resize(shape.size());
 
         size_t stride = 1;
 
-        for (size_t i = shape_.size(); i > 0; --i) {
+        for (size_t i = shape.size(); i > 0; --i) {
 
             size_t index = i - 1;
 
@@ -91,9 +72,9 @@ namespace nanoinfer {
                 );
             }
 
-            strides_[index] = static_cast<int64_t>(stride);
+            strides[index] = static_cast<int64_t>(stride);
 
-            size_t dim = static_cast<size_t>(shape_[index]);
+            size_t dim = static_cast<size_t>(shape[index]);
 
             if (dim != 0 &&
                 stride >
@@ -107,6 +88,21 @@ namespace nanoinfer {
             stride *= dim;
         }
 
+        return numel;
+    }
+
+    void Tensor::reshape(std::vector<int64_t> shape) {
+        std::vector<int64_t> strides;
+        if (contiguous_layout(shape, strides) != numel_) {
+            throw std::invalid_argument("reshape must preserve the number of elements");
+        }
+        shape_ = std::move(shape);
+        strides_ = std::move(strides);
+    }
+
+    Tensor::Tensor(std::vector<int64_t> shape, DType dtype, DeviceType device)
+        : shape_(std::move(shape)), dtype_(dtype), device_(device) {
+        numel_ = contiguous_layout(shape_, strides_);
         size_t element_size = dtype_size(dtype_);
 
         if (numel_ >
@@ -118,6 +114,12 @@ namespace nanoinfer {
         }
 
         nbytes_ = numel_ * element_size;
+        if (device == DeviceType::CPU) {
+            host_storage_.resize(nbytes_);
+        }
+        else {
+            device_storage_ = GPUBuffer<std::byte>(nbytes_);
+        }
     }
 
     void* Tensor::data() {

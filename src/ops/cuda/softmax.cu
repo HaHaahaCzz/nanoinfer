@@ -1,5 +1,5 @@
 ﻿#include <cuda_runtime.h>
-
+#include <math_constants.h>
 #include <cmath>
 #include <cstdint>
 #include <limits>
@@ -7,7 +7,7 @@
 
 #include "nanoinfer/ops/softmax.h"
 #include "nanoinfer/core/cuda_check.h"
-#define CUDART_INF_F 100000000
+
 namespace nanoinfer {
 
     constexpr int SOFTMAX_THREADS = 256;
@@ -77,6 +77,8 @@ namespace nanoinfer {
         }
 
         float row_max = shared_data[0];
+        // All warps must read the maximum before warp 0 reuses shared_data[0].
+        __syncthreads();
 
 
         // =================================
